@@ -84,3 +84,9 @@ The activities page is currently text-led. Add a new activity feature only when 
 - Static responsive/accessibility review of navigation, focus states, touch targets, reduced motion, image viewer controls, and error states.
 
 A live browser-based Lighthouse run and GitHub Pages deployment cannot be claimed from this local package; run those checks after uploading the files to the repository.
+
+
+## Published videos
+- `BIO_COMMUNITY_Original_Video.mp4` — original recording, 1280 × 784, 01:17.
+- `BIO_COMMUNITY_YouTube_1920x1080.mp4` — new high-resolution version, 1920 × 1080, 01:41.
+Both videos are available on the homepage and in the Experiments library.

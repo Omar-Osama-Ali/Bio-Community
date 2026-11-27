@@ -110,3 +110,13 @@ main{min-width:0}
 .featured-video{max-width:1040px;margin-inline:auto;padding:10px;background:var(--forest);box-shadow:var(--shadow)}
 .featured-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101510}
 @media(max-width:700px){.featured-video{padding:5px}}
+
+/* Two-video BIO COMMUNITY library */
+.video-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.video-library-item{min-width:0}
+.video-library-heading{margin-bottom:14px}
+.video-library-heading h3{margin:.25rem 0;font-size:1.35rem;color:var(--forest)}
+.video-library-heading p{margin:0;color:var(--muted);font-size:.88rem}
+.video-library-item .featured-video{max-width:none}
+.video-library-item .featured-video video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101510}
+@media(max-width:760px){.video-library-grid{grid-template-columns:1fr;gap:24px}}

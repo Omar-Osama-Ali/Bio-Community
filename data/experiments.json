@@ -2,8 +2,8 @@
   {
     "id": "experiment-01",
     "number": "01",
-    "title": "Experiment 01",
-    "description": "The featured BIO COMMUNITY video is available to watch.",
+    "title": "New Video",
+    "description": "The new BIO COMMUNITY video, supplied in Full HD 1920 × 1080 resolution.",
     "category": "Published video",
     "video": "assets/videos/experiments/BIO_COMMUNITY_YouTube_1920x1080.mp4",
     "thumbnail": "assets/images/thumbnails/experiment-01.jpg",
@@ -16,8 +16,24 @@
     "explanation": ""
   },
   {
-    "id": "experiment-02",
+    "id": "experiment-original-video",
     "number": "02",
+    "title": "Original Video",
+    "description": "The original BIO COMMUNITY video recording, retained alongside the new high-resolution version.",
+    "category": "Published video",
+    "video": "assets/videos/experiments/BIO_COMMUNITY_Original_Video.mp4",
+    "thumbnail": "assets/images/thumbnails/experiment-01.jpg",
+    "duration": "01:17",
+    "status": "published",
+    "objective": "",
+    "materials": [],
+    "procedure": [],
+    "observations": "",
+    "explanation": ""
+  },
+  {
+    "id": "experiment-02",
+    "number": "03",
     "title": "Experiment 02",
     "description": "More experiment content is being prepared for the community.",
     "category": "Coming soon",
@@ -33,7 +49,7 @@
   },
   {
     "id": "experiment-03",
-    "number": "03",
+    "number": "04",
     "title": "Experiment 03",
     "description": "More experiment content is being prepared for the community.",
     "category": "Coming soon",
@@ -49,7 +65,7 @@
   },
   {
     "id": "experiment-04",
-    "number": "04",
+    "number": "05",
     "title": "Experiment 04",
     "description": "More experiment content is being prepared for the community.",
     "category": "Coming soon",
@@ -65,7 +81,7 @@
   },
   {
     "id": "experiment-05",
-    "number": "05",
+    "number": "06",
     "title": "Experiment 05",
     "description": "More experiment content is being prepared for the community.",
     "category": "Coming soon",
@@ -81,7 +97,7 @@
   },
   {
     "id": "experiment-06",
-    "number": "06",
+    "number": "07",
     "title": "Experiment 06",
     "description": "More experiment content is being prepared for the community.",
     "category": "Coming soon",

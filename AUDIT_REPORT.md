@@ -22,3 +22,10 @@ Laboratory experiments, the full-length featured educational video, microscopy d
 - Updated duration metadata to 01:41 (101.23 seconds).
 - Removed the previous lower-resolution `experiment-01.mp4` asset to avoid an outdated duplicate.
 - BIO SHORTS / Reels remain excluded from navigation, homepage, footer, and site content.
+
+
+## 27 November 2026 — Both supplied videos retained
+- Added `BIO_COMMUNITY_Original_Video.mp4` (1280 × 784, 77.34 seconds) as the original recording.
+- Retained `BIO_COMMUNITY_YouTube_1920x1080.mp4` (1920 × 1080, 101.23 seconds) as the new version.
+- Added two separate accessible video players to the homepage; both videos are also listed in the Experiments library and have individual detail pages.
+- Both players use native controls, `playsinline`, and metadata preload; neither autoplays.
