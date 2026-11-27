@@ -29,3 +29,11 @@ Laboratory experiments, the full-length featured educational video, microscopy d
 - Retained `BIO_COMMUNITY_YouTube_1920x1080.mp4` (1920 × 1080, 101.23 seconds) as the new version.
 - Added two separate accessible video players to the homepage; both videos are also listed in the Experiments library and have individual detail pages.
 - Both players use native controls, `playsinline`, and metadata preload; neither autoplays.
+
+## Thumbnail and video-card correction — 27 November 2026
+
+- Created two distinct 16:9 thumbnails from representative frames in the corresponding source videos.
+- Assigned the original recording and microscope/cell video separate thumbnail files and cache-busted asset paths.
+- Updated homepage video cards, embedded video posters, detail-page posters, and dynamic Open Graph/Twitter preview metadata to use the matching thumbnail.
+- Renamed the published cards to `Inside the Biology Lab` and `Microscope & Cell Discoveries` and replaced generic experiment wording with video-specific labels and actions.
+- Confirmed unique content IDs and valid local video/thumbnail paths.

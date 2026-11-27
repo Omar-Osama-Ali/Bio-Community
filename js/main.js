@@ -71,7 +71,7 @@
     }
     return `<article class="card"><a href="${detailURL}" class="card-media-link" aria-label="View ${escapeHTML(experiment.title)}">
       <div class="card-media"><img loading="lazy" width="960" height="540" src="${asset(experiment.thumbnail)}" alt="Video preview for ${escapeHTML(experiment.title)}"></div></a>
-      <div class="card-body"><div class="card-meta">Experiment ${escapeHTML(experiment.number)} · ${escapeHTML(experiment.duration || 'Video')}</div><h3>${escapeHTML(experiment.title)}</h3><p>${escapeHTML(experiment.description)}</p><a class="text-link" href="${detailURL}">Watch experiment →</a></div></article>`;
+      <div class="card-body"><div class="card-meta">BIO COMMUNITY VIDEO · ${escapeHTML(experiment.duration || 'Video')}</div><h3>${escapeHTML(experiment.title)}</h3><p>${escapeHTML(experiment.description)}</p><a class="text-link" href="${detailURL}">Watch video →</a></div></article>`;
   }
 
   function setupShell() {
@@ -164,6 +164,15 @@
       if (canonical) canonical.href = hrefFor(`experiment.html?id=${encodeURIComponent(id)}`);
       if (experiment && experiment.status === 'published') {
         document.title = `${experiment.title} | BIO COMMUNITY`;
+        const setMeta = (selector, value, attribute = 'content') => { const node = document.querySelector(selector); if (node) node.setAttribute(attribute, value); };
+        setMeta('meta[name="description"]', experiment.description);
+        setMeta('meta[property="og:title"]', document.title);
+        setMeta('meta[property="og:description"]', experiment.description);
+        setMeta('meta[property="og:image"]', hrefFor(experiment.thumbnail));
+        setMeta('meta[property="og:url"]', hrefFor(`experiment.html?id=${encodeURIComponent(id)}`));
+        setMeta('meta[name="twitter:title"]', document.title);
+        setMeta('meta[name="twitter:description"]', experiment.description);
+        setMeta('meta[name="twitter:image"]', hrefFor(experiment.thumbnail));
         const ogTitle = document.querySelector('meta[property="og:title"]');
         if (ogTitle) ogTitle.content = document.title;
       } else {
@@ -171,20 +180,20 @@
         if (robots) robots.content = 'noindex,follow';
       }
       if (!experiment) {
-        host.innerHTML = `<div class="empty-state"><h2>Experiment not found</h2><p>This experiment does not exist in the current library.</p><a class="btn" href="${hrefFor('experiments.html')}">Back to experiments</a></div>`;
+        host.innerHTML = `<div class="empty-state"><h2>Experiment not found</h2><p>This experiment does not exist in the current library.</p><a class="btn" href="${hrefFor('experiments.html')}">Back to videos</a></div>`;
         return;
       }
       if (experiment.status !== 'published') {
-        host.innerHTML = `<div class="empty-state"><span class="coming-label">Coming soon</span><h1>Experiment ${escapeHTML(experiment.number)}</h1><p class="lead">This experiment is being prepared. Its video and verified scientific information will appear here when published.</p><a class="btn" href="${hrefFor('experiments.html')}">Explore available experiments</a></div>`;
+        host.innerHTML = `<div class="empty-state"><span class="coming-label">Coming soon</span><h1>Experiment ${escapeHTML(experiment.number)}</h1><p class="lead">This experiment is being prepared. Its video and verified scientific information will appear here when published.</p><a class="btn" href="${hrefFor('experiments.html')}">Explore available videos</a></div>`;
         return;
       }
-      host.innerHTML = `<div class="detail-grid"><div class="detail-main"><div class="card-meta">EXPERIMENT ${escapeHTML(experiment.number)} · ${escapeHTML(experiment.duration || 'Video')}</div>
+      host.innerHTML = `<div class="detail-grid"><div class="detail-main"><div class="card-meta">BIO COMMUNITY VIDEO · ${escapeHTML(experiment.duration || 'Video')}</div>
         <h1>${escapeHTML(experiment.title)}</h1><p class="lead">${escapeHTML(experiment.description)}</p>
-        <div class="video-wrap"><video controls playsinline preload="none" poster="${asset(experiment.thumbnail)}" aria-label="Full experiment video"><source src="${asset(experiment.video)}" type="video/mp4"></video></div>
-        <section class="detail-copy"><h2>About this video</h2><p class="muted">The supplied full-length video is published here. The experiment title, objective, materials, procedure, observations, and scientific explanation have not yet been provided as verified text.</p><div class="notice">Scientific information will be added after it has been confirmed by the community.</div></section>
+        <div class="video-wrap"><video controls playsinline preload="none" poster="${asset(experiment.thumbnail)}" aria-label="BIO COMMUNITY video player"><source src="${asset(experiment.video)}" type="video/mp4"></video></div>
+        <section class="detail-copy"><h2>About this video</h2><p class="muted">${escapeHTML(experiment.description)}</p></section>
         </div>
-        <aside class="detail-aside"><span class="eyebrow">Video information</span><h3>Experiment ${escapeHTML(experiment.number)}</h3><p class="muted">Published video</p><p><strong>Duration</strong><br>${escapeHTML(experiment.duration || 'Not supplied')}</p><a class="btn" href="${hrefFor('experiments.html')}">Explore experiments</a></aside></div>`;
-    } catch (error) { console.error('[BIO COMMUNITY] Experiment detail:', error); host.innerHTML = `<div class="empty-state" role="status"><h2>Experiment details unavailable</h2><p>We could not load this experiment. Please refresh the page.</p><a class="btn" href="${hrefFor('experiments.html')}">Back to experiments</a></div>`; }
+        <aside class="detail-aside"><span class="eyebrow">Video information</span><h3>${escapeHTML(experiment.title)}</h3><p class="muted">Published video</p><p><strong>Duration</strong><br>${escapeHTML(experiment.duration || 'Not supplied')}</p><a class="btn" href="${hrefFor('experiments.html')}">Explore videos</a></aside></div>`;
+    } catch (error) { console.error('[BIO COMMUNITY] Experiment detail:', error); host.innerHTML = `<div class="empty-state" role="status"><h2>Experiment details unavailable</h2><p>We could not load this experiment. Please refresh the page.</p><a class="btn" href="${hrefFor('experiments.html')}">Back to videos</a></div>`; }
   }
 
   setupShell();

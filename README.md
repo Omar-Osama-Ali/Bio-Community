@@ -90,3 +90,11 @@ A live browser-based Lighthouse run and GitHub Pages deployment cannot be claime
 - `BIO_COMMUNITY_Original_Video.mp4` — original recording, 1280 × 784, 01:17.
 - `BIO_COMMUNITY_YouTube_1920x1080.mp4` — new high-resolution version, 1920 × 1080, 01:41.
 Both videos are available on the homepage and in the Experiments library.
+
+## Video thumbnails and card labels
+
+The two published videos use separate, frame-derived thumbnails:
+- `assets/images/thumbnails/video-original-thumb.jpg` — Inside the Biology Lab.
+- `assets/images/thumbnails/video-microscope-thumb.jpg` — Microscope & Cell Discoveries.
+
+The homepage, video library cards, detail-page video poster, and social preview metadata use the matching thumbnail for each video. Published cards are labelled as BIO COMMUNITY videos rather than different versions of one experiment.
