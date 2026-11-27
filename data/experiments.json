@@ -3,22 +3,17 @@
     "id": "experiment-01",
     "number": "01",
     "title": "Experiment 01",
-    "description": "The first full-length BIO COMMUNITY video is available to watch.",
+    "description": "The featured BIO COMMUNITY video is available to watch.",
     "category": "Published video",
-    "video": "assets/videos/experiments/experiment-01.mp4",
+    "video": "assets/videos/experiments/BIO_COMMUNITY_YouTube_1920x1080.mp4",
     "thumbnail": "assets/images/thumbnails/experiment-01.jpg",
-    "duration": "01:17",
+    "duration": "01:41",
     "status": "published",
     "objective": "",
     "materials": [],
     "procedure": [],
     "observations": "",
-    "explanation": "",
-    "shortIds": [
-      "short-01",
-      "short-02",
-      "short-03"
-    ]
+    "explanation": ""
   },
   {
     "id": "experiment-02",
@@ -34,12 +29,7 @@
     "materials": [],
     "procedure": [],
     "observations": "",
-    "explanation": "",
-    "shortIds": [
-      "short-02-1",
-      "short-02-2",
-      "short-02-3"
-    ]
+    "explanation": ""
   },
   {
     "id": "experiment-03",
@@ -55,12 +45,7 @@
     "materials": [],
     "procedure": [],
     "observations": "",
-    "explanation": "",
-    "shortIds": [
-      "short-03-1",
-      "short-03-2",
-      "short-03-3"
-    ]
+    "explanation": ""
   },
   {
     "id": "experiment-04",
@@ -76,12 +61,7 @@
     "materials": [],
     "procedure": [],
     "observations": "",
-    "explanation": "",
-    "shortIds": [
-      "short-04-1",
-      "short-04-2",
-      "short-04-3"
-    ]
+    "explanation": ""
   },
   {
     "id": "experiment-05",
@@ -97,12 +77,7 @@
     "materials": [],
     "procedure": [],
     "observations": "",
-    "explanation": "",
-    "shortIds": [
-      "short-05-1",
-      "short-05-2",
-      "short-05-3"
-    ]
+    "explanation": ""
   },
   {
     "id": "experiment-06",
@@ -118,11 +93,6 @@
     "materials": [],
     "procedure": [],
     "observations": "",
-    "explanation": "",
-    "shortIds": [
-      "short-06-1",
-      "short-06-2",
-      "short-06-3"
-    ]
+    "explanation": ""
   }
 ]

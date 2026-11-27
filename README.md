@@ -6,11 +6,9 @@ A static, multi-page educational website built with HTML5, CSS3, and Vanilla Jav
 
 ## Project contents
 
-- Home, About, Experiments, reusable Experiment Details, BIO SHORTS, The Microscopic World, Community Activities, Privacy & Media Information, and 404 pages.
-- One published 77-second landscape experiment video.
-- Three published portrait Shorts associated with Experiment 01.
+- Home, About, Experiments, reusable Experiment Details, The Microscopic World, Community Activities, Privacy & Media Information, and 404 pages.
+- One published 101-second landscape featured video (1920 × 1080, original MP4 preserved).
 - Six experiment positions total (Experiment 01 published; 02–06 Coming Soon).
-- Exactly three Shorts positions for each of the six experiment records (18 total).
 - Three authentic microscope images with neutral observation labels. Specimen identity and magnification remain unverified.
 - BIO COMMUNITY logo and school logo supplied for the project.
 - Responsive navigation, native video playback, accessible image viewer, content loading/error states, reduced-motion support, SEO metadata, sitemap, robots.txt, and llms.txt.
@@ -49,13 +47,6 @@ All published content and reserved positions are managed in JSON files under `da
 4. Keep a unique `id`; set `status` to `published`; fill the title, description, category, video, thumbnail, and duration.
 5. Add only verified objective, materials, procedure, observations, and explanation text. The reusable page is `experiment.html?id=YOUR-ID`.
 
-### Add exactly three Shorts
-
-1. Add three portrait MP4 files to `assets/videos/shorts/` and three posters to `assets/images/thumbnails/`.
-2. In `data/shorts.json`, replace the three reserved records belonging to that experiment.
-3. Set each record's `parentExperimentId` to the exact experiment ID and `status` to `published`.
-4. Add the three Short IDs to that experiment's `shortIds` array in `data/experiments.json`.
-5. Confirm the three clips are the correct videos for that experiment. Each published Short automatically links to its parent experiment.
 
 ### Add microscope images
 
@@ -63,11 +54,9 @@ All published content and reserved positions are managed in JSON files under `da
 2. Add a record to `data/specimens.json` with a unique ID, neutral name if the specimen is not verified, image path, and accurate description.
 3. Add magnification and preparation notes only when confirmed.
 
-### Add community activity media
+### Community activities
 
-1. Add approved media to the appropriate assets directory.
-2. Add its title, video path, and poster path to `data/activities.json`.
-3. Do not add identifiable student media unless the appropriate permissions have been obtained.
+The activities page is currently text-led. Add a new activity feature only when authentic, approved documentation is available. Do not add identifiable student media unless the appropriate permissions have been obtained.
 
 ## GitHub Pages paths and SEO
 
@@ -79,8 +68,7 @@ All published content and reserved positions are managed in JSON files under `da
 
 ## Media and privacy notes
 
-- Full experiment playback uses native MP4 video with `preload="none"`.
-- Shorts are muted by default, user-initiated, and pause when scrolled out of view. Starting one Short pauses the others.
+- Featured video playback uses the supplied original 1920 × 1080 H.264 MP4 with native HTML5 controls, `playsinline`, `preload="metadata"`, and no autoplay.
 - Videos are compressed H.264 MP4 files with fast-start metadata. GitHub Pages is suitable for this initial small library but is not a dedicated video CDN; move large future media to an approved external host if the library grows significantly.
 - The website has no login, registration, payment, analytics, advertising trackers, or non-essential cookies.
 - Confirm school approval and permissions for all identifiable student photographs and videos before public distribution.
@@ -92,7 +80,7 @@ All published content and reserved positions are managed in JSON files under `da
 - JSON parsing for all content files.
 - XML parsing for `sitemap.xml`.
 - Local path/reference audit for HTML, CSS, JS, JSON, image, poster, and video assets.
-- Video stream/duration checks for the published experiment and three Shorts.
+- Video stream/duration checks for the published full-length experiment.
 - Static responsive/accessibility review of navigation, focus states, touch targets, reduced motion, image viewer controls, and error states.
 
 A live browser-based Lighthouse run and GitHub Pages deployment cannot be claimed from this local package; run those checks after uploading the files to the repository.

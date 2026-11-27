@@ -9,7 +9,6 @@ BIO COMMUNITY is a school-based student Biology community sharing educational co
 - About: https://omar-osama-ali.github.io/Bio-Community/about.html
 - Experiments: https://omar-osama-ali.github.io/Bio-Community/experiments.html
 - Experiment 01: https://omar-osama-ali.github.io/Bio-Community/experiment.html?id=experiment-01
-- BIO SHORTS: https://omar-osama-ali.github.io/Bio-Community/shorts.html
 - The Microscopic World: https://omar-osama-ali.github.io/Bio-Community/microscopy.html
 - Community Activities: https://omar-osama-ali.github.io/Bio-Community/activities.html
 - Privacy & Media Information: https://omar-osama-ali.github.io/Bio-Community/privacy.html
