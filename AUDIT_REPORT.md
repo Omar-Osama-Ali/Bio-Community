@@ -37,3 +37,15 @@ Laboratory experiments, the full-length featured educational video, microscopy d
 - Updated homepage video cards, embedded video posters, detail-page posters, and dynamic Open Graph/Twitter preview metadata to use the matching thumbnail.
 - Renamed the published cards to `Inside the Biology Lab` and `Microscope & Cell Discoveries` and replaced generic experiment wording with video-specific labels and actions.
 - Confirmed unique content IDs and valid local video/thumbnail paths.
+
+
+## 1 December 2026 — Official two-video collection
+
+- Replaced the generic video labels with the two approved titles and their supplied descriptions, preserving paragraph breaks and punctuation.
+- Added a dedicated, crawlable page for each published video under `/videos/`.
+- Added distinct 16:9 video thumbnails and separate 1200 × 630 social preview graphics using authentic supplied video imagery and the BIO COMMUNITY identity.
+- Updated homepage and video-library cards to show the two videos at equal visual weight, with category labels, excerpts, play indicators, and individual page links.
+- Added per-video canonical URLs, Open Graph and Twitter metadata, VideoObject structured data, share controls, and WhatsApp sharing with the title, description, and page URL.
+- Updated the sitemap with the two published video URLs only.
+- The third video has intentionally not been added; it can be integrated when its MP4 is supplied.
+- The BIO SHORTS / Reels feature remains removed.

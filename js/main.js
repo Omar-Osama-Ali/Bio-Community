@@ -62,16 +62,10 @@
   }
 
   function experimentCard(experiment) {
-    const id = encodeURIComponent(experiment.id);
-    const detailURL = hrefFor(`experiment.html?id=${id}`);
-    if (experiment.status !== 'published') {
-      return `<article class="card coming-card"><a class="card-media coming" href="${detailURL}" aria-label="Experiment ${escapeHTML(experiment.number)} coming soon">
-        <div class="coming-inner"><span class="coming-label">Coming soon</span><p class="eyebrow">Experiment ${escapeHTML(experiment.number)}</p></div></a>
-        <div class="card-body"><div class="card-meta">In preparation</div><h3>Experiment ${escapeHTML(experiment.number)}</h3><p>Details and media will be added when verified content is ready.</p><a class="text-link" href="${detailURL}">View status →</a></div></article>`;
-    }
-    return `<article class="card"><a href="${detailURL}" class="card-media-link" aria-label="View ${escapeHTML(experiment.title)}">
-      <div class="card-media"><img loading="lazy" width="960" height="540" src="${asset(experiment.thumbnail)}" alt="Video preview for ${escapeHTML(experiment.title)}"></div></a>
-      <div class="card-body"><div class="card-meta">BIO COMMUNITY VIDEO · ${escapeHTML(experiment.duration || 'Video')}</div><h3>${escapeHTML(experiment.title)}</h3><p>${escapeHTML(experiment.description)}</p><a class="text-link" href="${detailURL}">Watch video →</a></div></article>`;
+    const detailURL = hrefFor(`videos/${experiment.id}/`);
+    return `<article class="card video-card"><a href="${detailURL}" class="card-media-link" aria-label="Watch ${escapeHTML(experiment.title)}">
+      <div class="card-media video-card-media"><img loading="lazy" width="1200" height="630" src="${asset(experiment.thumbnail)}" alt="Video thumbnail for ${escapeHTML(experiment.title)}"><span class="video-play" aria-hidden="true">▶</span></div></a>
+      <div class="card-body"><div class="card-meta">${escapeHTML(experiment.category)}</div><h3>${escapeHTML(experiment.title)}</h3><p>${escapeHTML(experiment.excerpt || experiment.description)}</p><a class="text-link" href="${detailURL}">Watch video →</a></div></article>`;
   }
 
   function setupShell() {
@@ -198,7 +192,7 @@
 
   setupShell();
   if (page === 'home') {
-    renderExperiments('#featured-experiments', 3);
+    renderExperiments('#featured-experiments', 10);
   } else if (page === 'experiments') renderExperiments('#experiments-grid');
   else if (page === 'microscopy') renderSpecimens();
   else if (page === 'experiment') renderExperimentDetail();

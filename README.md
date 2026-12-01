@@ -98,3 +98,8 @@ The two published videos use separate, frame-derived thumbnails:
 - `assets/images/thumbnails/video-microscope-thumb.jpg` — Microscope & Cell Discoveries.
 
 The homepage, video library cards, detail-page video poster, and social preview metadata use the matching thumbnail for each video. Published cards are labelled as BIO COMMUNITY videos rather than different versions of one experiment.
+
+
+## Published video collection (December 2026)
+
+The current public collection contains two official videos, each with its own page, canonical URL, Open Graph/Twitter preview image, share controls, and related-video link. The planned third video has intentionally been left out until its actual MP4 is supplied.
