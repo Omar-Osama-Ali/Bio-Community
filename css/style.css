@@ -171,3 +171,30 @@ img,video{height:auto}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+
+/* Interaction principles: spatial continuity, clear signifiers and responsive feedback */
+.site-header{transition:box-shadow .18s ease,background-color .18s ease}
+.site-header.is-scrolled{box-shadow:0 5px 18px rgba(28,48,32,.08);background:rgba(252,251,245,.97)}
+.nav a{position:relative;transition:color .16s ease}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--gold)}
+.card{transition:transform .2s ease .08s,box-shadow .2s ease .08s}
+.card:hover{transition-delay:.08s}
+.card:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.card-media-link,.gallery-trigger{cursor:pointer}
+.video-card .text-link,.card .text-link{text-underline-offset:4px}
+.breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:22px;font-size:.78rem;color:var(--muted)}
+.breadcrumbs a{color:var(--forest);text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.breadcrumbs [aria-current="page"]{color:var(--ink);font-weight:600}
+.loading-state{grid-column:1/-1;min-height:120px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:.9rem}
+.loading-spinner{width:20px;height:20px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:bio-spin .7s linear infinite}
+@keyframes bio-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+  .video-snap-row{display:flex;overflow-x:auto;overflow-y:hidden;gap:14px;padding:2px 2px 16px;scroll-snap-type:x mandatory;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;}
+  .video-snap-row>.card{flex:0 0 min(86%,360px);scroll-snap-align:start;scroll-snap-stop:normal;}
+  .video-snap-row{scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
+  .video-snap-row::-webkit-scrollbar{height:5px}
+  .video-snap-row::-webkit-scrollbar-thumb{background:var(--sage);border-radius:8px}
+  .nav a[aria-current="page"]::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){.loading-spinner{animation:none;border-top-color:var(--green)}}

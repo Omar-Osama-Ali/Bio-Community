@@ -103,3 +103,6 @@ The homepage, video library cards, detail-page video poster, and social preview 
 ## Published video collection (December 2026)
 
 The current public collection contains two official videos, each with its own page, canonical URL, Open Graph/Twitter preview image, share controls, and related-video link. The planned third video has intentionally been left out until its actual MP4 is supplied.
+
+
+See `UX_PRINCIPLES_IMPLEMENTATION.md` for the implementation of the 19 additional UX principles.

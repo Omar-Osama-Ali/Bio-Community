@@ -36,3 +36,15 @@
 .share-icon:active{transform:scale(.96)}
 .share-feedback{flex-basis:100%;min-height:1.4em;margin:0;color:var(--green);font-size:.85rem}
 @media(max-width:700px){.share-actions .share-icon{width:48px;height:48px}}
+
+
+/* Video-page UX: stable spatial model, grouped actions and recognizable controls */
+.video-page-hero .breadcrumbs{margin-bottom:18px}
+.video-detail-player{border-radius:8px;overflow:hidden}
+.video-detail-aside{border-radius:6px}
+.share-actions{padding:14px 16px;background:var(--ivory);border-radius:8px;width:max-content;max-width:100%}
+.share-icon{cursor:pointer;flex:0 0 48px}
+.share-icon:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.share-feedback{margin:0;min-height:1.4em}
+.related-video-grid{scroll-snap-type:x proximity}
+@media(max-width:700px){.share-actions{width:100%;gap:12px}.share-feedback{flex-basis:100%}}

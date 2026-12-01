@@ -65,7 +65,7 @@
     const detailURL = hrefFor(`videos/${experiment.id}/`);
     return `<article class="card video-card"><a href="${detailURL}" class="card-media-link" aria-label="Watch ${escapeHTML(experiment.title)}">
       <div class="card-media video-card-media"><img loading="lazy" width="1200" height="630" src="${asset(experiment.thumbnail)}" alt="Video thumbnail for ${escapeHTML(experiment.title)}"><span class="video-play" aria-hidden="true">▶</span></div></a>
-      <div class="card-body"><div class="card-meta">${escapeHTML(experiment.category)}</div><h3>${escapeHTML(experiment.title)}</h3><p>${escapeHTML(experiment.excerpt || experiment.description)}</p><a class="text-link" href="${detailURL}">Watch video →</a></div></article>`;
+      <div class="card-body"><div class="card-meta">${escapeHTML(experiment.category)}</div><h3>${escapeHTML(experiment.title)}</h3><p>${escapeHTML(experiment.excerpt || experiment.description)}</p><a class="text-link" href="${detailURL}">Open video page →</a></div></article>`;
   }
 
   function setupShell() {
@@ -83,6 +83,8 @@
     };
     const openMenu = () => {
       nav?.classList.add('open');
+      document.body.classList.add('nav-open');
+      if (window.matchMedia('(max-width: 700px)').matches) document.body.style.overflow = 'hidden';
       toggle?.setAttribute('aria-expanded', 'true');
       toggle?.setAttribute('aria-label', 'Close navigation');
       if (toggle) toggle.innerHTML = '<span aria-hidden="true">×</span>';
@@ -104,7 +106,10 @@
     $('#year').textContent = new Date().getFullYear();
 
     const topButton = $('.top-link');
-    const updateTopButton = () => topButton?.classList.toggle('visible', window.scrollY > 600);
+    const updateTopButton = () => {
+      topButton?.classList.toggle('visible', window.scrollY > 600);
+      $('.site-header')?.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
     window.addEventListener('scroll', updateTopButton, { passive: true });
     updateTopButton();
     topButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
@@ -112,8 +117,24 @@
   }
 
   async function renderExperiments(selector, limit = 6) {
-    try { const items = await loadData('experiments'); $(selector).innerHTML = items.slice(0, limit).map(experimentCard).join(''); }
-    catch (error) { console.error('[BIO COMMUNITY] Experiments:', error); setError(selector, 'The experiment library could not be reached. Check your connection and try again.'); }
+    const host = $(selector);
+    if (!host) return;
+    host.setAttribute('aria-busy', 'true');
+    let spinnerTimer = window.setTimeout(() => {
+      if (host.getAttribute('aria-busy') === 'true') {
+        host.innerHTML = '<div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><span>Loading the video library…</span></div>';
+      }
+    }, 280);
+    try {
+      const items = await loadData('experiments');
+      window.clearTimeout(spinnerTimer);
+      host.innerHTML = items.slice(0, limit).map(experimentCard).join('');
+      host.removeAttribute('aria-busy');
+    } catch (error) {
+      window.clearTimeout(spinnerTimer); host.removeAttribute('aria-busy');
+      console.error('[BIO COMMUNITY] Experiments:', error);
+      setError(selector, 'The video library could not be reached. Check your connection and try again.');
+    }
   }
 
   async function renderSpecimens() {
