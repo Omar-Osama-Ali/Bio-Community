@@ -6,9 +6,9 @@ A static, multi-page educational website built with HTML5, CSS3, and Vanilla Jav
 
 ## Project contents
 
-- Home, About, Experiments, reusable Experiment Details, The Microscopic World, Community Activities, Privacy & Media Information, and 404 pages.
-- One published 101-second landscape featured video (1920 × 1080, original MP4 preserved).
-- Six experiment positions total (Experiment 01 published; 02–06 Coming Soon).
+- Home, About, Video Library, two individual video pages, The Microscopic World, Community Activities, Privacy & Media Information, and 404 pages.
+- Two published educational videos, each with its own detail page, distinct thumbnail, and original MP4 asset.
+- Two published video entries; no invented third video or Mitosis placeholder.
 - Three authentic microscope images with neutral observation labels. Specimen identity and magnification remain unverified.
 - BIO COMMUNITY logo and school logo supplied for the project.
 - Responsive navigation, native video playback, accessible image viewer, content loading/error states, reduced-motion support, SEO metadata, sitemap, robots.txt, and llms.txt.
@@ -106,3 +106,10 @@ The current public collection contains two official videos, each with its own pa
 
 
 See `UX_PRINCIPLES_IMPLEMENTATION.md` for the implementation of the 19 additional UX principles.
+
+
+## Content status
+
+- BIO SHORTS / Reels are intentionally excluded from the current website, despite appearing in earlier brand-deck concepts.
+- The main Video Library uses complete cards in a single-column mobile layout, two columns on medium screens, and three columns on wide screens.
+- Horizontal scroll snap is reserved for optional featured-content rows, not the main library.

@@ -198,3 +198,8 @@ img,video{height:auto}
   .nav a[aria-current="page"]::after{display:none}
 }
 @media(prefers-reduced-motion:reduce){.loading-spinner{animation:none;border-top-color:var(--green)}}
+
+/* Main video library: full cards in a responsive grid; swipe snap is reserved for featured rows. */
+.video-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;overflow:visible;}
+@media(max-width:900px){.video-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:700px){.video-library-grid{grid-template-columns:minmax(0,1fr);gap:18px;overflow:visible;}}

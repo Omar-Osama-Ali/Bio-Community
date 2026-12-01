@@ -4,7 +4,7 @@ This addendum applies the 19 requested principles selectively to the existing tw
 
 | Principle | Website application |
 |---|---|
-| 1. Scroll snap | Mobile video rows use horizontal snap points so each video card settles predictably. |
+| 1. Scroll snap | Horizontal snap is reserved for featured video rows where useful; the main Video Library remains a complete-card single-column list on mobile. |
 | 2. Jakob’s law | Familiar header navigation, standard video cards, breadcrumbs, native video controls and recognizable share actions are retained. |
 | 3. Object constancy | Logo, header, footer, typography, colour tokens and component styling remain consistent across pages. |
 | 4. Labor illusion | No fake activity, artificial progress or decorative “work” indicators are introduced. |
