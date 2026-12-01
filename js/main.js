@@ -73,20 +73,34 @@
     document.body.insertAdjacentHTML('beforeend', footer());
     const toggle = $('.menu-toggle');
     const nav = $('.nav');
-    const closeMenu = () => {
-      nav?.classList.remove('open');
+    const closeMenu = ({returnFocus = false} = {}) => {
+      if (!nav?.classList.contains('open')) return;
+      nav.classList.remove('open');
       toggle?.setAttribute('aria-expanded', 'false');
       toggle?.setAttribute('aria-label', 'Open navigation');
       if (toggle) toggle.innerHTML = '<span aria-hidden="true">☰</span>';
+      if (returnFocus) toggle?.focus();
+    };
+    const openMenu = () => {
+      nav?.classList.add('open');
+      toggle?.setAttribute('aria-expanded', 'true');
+      toggle?.setAttribute('aria-label', 'Close navigation');
+      if (toggle) toggle.innerHTML = '<span aria-hidden="true">×</span>';
+      nav?.querySelector('a')?.focus();
     };
     toggle?.addEventListener('click', () => {
-      const open = nav?.classList.toggle('open') || false;
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      toggle.innerHTML = open ? '<span aria-hidden="true">×</span>' : '<span aria-hidden="true">☰</span>';
+      nav?.classList.contains('open') ? closeMenu({returnFocus: true}) : openMenu();
     });
-    $$('.nav a').forEach(link => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+    $$('.nav a').forEach(link => link.addEventListener('click', () => closeMenu()));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu({returnFocus: true});
+    });
+    document.addEventListener('click', event => {
+      if (nav?.classList.contains('open') && !event.target.closest('.site-header')) closeMenu();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 700) closeMenu();
+    }, {passive: true});
     $('#year').textContent = new Date().getFullYear();
 
     const topButton = $('.top-link');

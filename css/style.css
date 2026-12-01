@@ -122,4 +122,52 @@ main{min-width:0}
 @media(max-width:760px){.video-library-grid{grid-template-columns:1fr;gap:24px}}
 
 /* Official BIO COMMUNITY typography: Playfair Display / Montserrat / Poppins */
-.btn,.nav a,.brand,.eyebrow,.card-meta,.text-link,.menu-toggle{font-family:"Poppins","Montserrat",sans-serif}
+.btn,.nav a,.brand,.eyebrow,.card-meta,.text-link,.menu-toggle{font-family:var(--sans)}
+
+
+/* UI/UX standards pass — mobile-first controls, readable rhythm and consistent tokens */
+:root{
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+  --space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;
+  --control-radius:6px;--focus-ring:#8b6d17;
+}
+html{scroll-padding-top:90px}
+body{min-width:320px}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+.btn{border-radius:var(--control-radius);min-height:48px}
+.text-link{display:inline-flex;align-items:center;min-height:44px}
+.menu-toggle{border-radius:var(--control-radius);display:none}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--focus-ring);outline-offset:3px
+}
+img,video{height:auto}
+.card{border-radius:8px;overflow:hidden}
+.card-media{aspect-ratio:16/9}
+.card-body{padding:clamp(16px,2vw,22px)}
+.hero-actions{align-items:center}
+.site-header{padding-top:env(safe-area-inset-top)}
+@media(max-width:900px){
+  .nav{gap:8px}
+  .nav a{white-space:nowrap}
+}
+@media(max-width:700px){
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .nav{z-index:60;box-shadow:0 16px 24px rgba(28,48,32,.08)}
+  .nav a{width:100%;min-height:48px}
+  .container{width:calc(100% - 32px)}
+  .section-head{gap:16px}
+  .lead{line-height:1.65}
+  .card-grid{gap:18px}
+  .footer-grid{gap:22px}
+}
+@media(max-width:360px){
+  .brand{gap:8px}
+  .brand span{font-size:.72rem}
+  .container{width:calc(100% - 28px)}
+  .hero h1{font-size:clamp(2.35rem,11.5vw,3rem)}
+  .hero-actions .btn{padding-inline:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}

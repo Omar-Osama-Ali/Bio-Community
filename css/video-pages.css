@@ -21,3 +21,18 @@
 #featured-experiments,#experiments-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px}
 .official-description p{white-space:pre-wrap}
 @media(max-width:700px){#featured-experiments,#experiments-grid{grid-template-columns:1fr}}
+
+
+/* Accessible, familiar share controls */
+.share-actions{align-items:center;gap:10px}
+.share-icon{
+  width:48px;height:48px;min-width:48px;min-height:48px;
+  display:inline-grid;place-items:center;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--forest);
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.share-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.share-icon:hover{background:var(--ivory);border-color:var(--sage);transform:translateY(-1px)}
+.share-icon:active{transform:scale(.96)}
+.share-feedback{flex-basis:100%;min-height:1.4em;margin:0;color:var(--green);font-size:.85rem}
+@media(max-width:700px){.share-actions .share-icon{width:48px;height:48px}}
