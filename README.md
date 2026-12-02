@@ -113,7 +113,3 @@ See `UX_PRINCIPLES_IMPLEMENTATION.md` for the implementation of the 19 additiona
 - BIO SHORTS / Reels are intentionally excluded from the current website, despite appearing in earlier brand-deck concepts.
 - The main Video Library uses complete cards in a single-column mobile layout, two columns on medium screens, and three columns on wide screens.
 - Horizontal scroll snap is reserved for optional featured-content rows, not the main library.
-
-
-## Image integration
-See `IMAGE_INTEGRATION_REPORT.md` for the asset-by-asset placement decisions, intentionally unused assets, optimization notes, and validation scope.
